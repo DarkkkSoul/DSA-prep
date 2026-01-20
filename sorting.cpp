@@ -31,6 +31,58 @@ void selection_sort(vector<int> arr)
     {
         cout << arr[i] << " ";
     }
+    cout << endl;
+}
+
+void bubble_sort(vector<int> arr, int n)
+{
+    clock_t start = clock();
+    for (int i = n - 1; i >= 1; i--)
+    {
+        for (int j = 0; j < i - 1; j++)
+        {
+            if (arr[j] > arr[j + 1])
+            {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+    clock_t end = clock();
+    double timetaken = double(end - start) / CLOCKS_PER_SEC;
+    cout << "Time taken to sort:" << fixed << setprecision(10) << timetaken << endl;
+
+    for (int i = 0; i < arr.size(); i++)
+    {
+        cout << arr[i] << " ";
+    }
+    cout << endl;
+}
+void insertion_sort(vector<int> arr, int n)
+{
+    clock_t start = clock();
+    for (int i = 0; i < n; i++)
+    {
+        int j = i;
+        while (j > 0 && arr[j - 1] > arr[j])
+        {
+            int temp = arr[j - 1];
+            arr[j - 1] = arr[j];
+            arr[j] = temp;
+            j--;
+        }
+    }
+
+    clock_t end = clock();
+    double timetaken = double(end - start) / CLOCKS_PER_SEC;
+    cout << "Time taken to sort:" << fixed << setprecision(10) << timetaken << endl;
+
+    for (int i = 0; i < arr.size(); i++)
+    {
+        cout << arr[i] << " ";
+    }
+    cout << endl;
 }
 
 int main()
@@ -40,6 +92,10 @@ int main()
 
     cout << "-------SELECTION SORT-------" << endl;
     selection_sort(arr);
+    cout << "-------BUBBLE SORT-------" << endl;
+    bubble_sort(arr, arr.size());
+    cout << "-------INSERTION SORT-------" << endl;
+    insertion_sort(arr, arr.size());
 
     cout << endl;
     return 0;
